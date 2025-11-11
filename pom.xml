@@ -1,0 +1,268 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <parent>
+        <groupId>com.pab.stb</groupId>
+        <artifactId>stb-parent</artifactId>
+        <version>2.1.0</version>
+    </parent>
+    <groupId>com.pab</groupId>
+    <artifactId>cmmp-core-mp-admin</artifactId>
+    <name>cmmp-core-mp-admin</name>
+    <packaging>pom</packaging>
+    <modelVersion>4.0.0</modelVersion>
+    <version>1.0.5-SNAPSHOT</version>
+    <description>PingAn Bank Framework Example Parent</description>
+
+
+    <modules>
+        <module>cmmp-core-mp-admin-api</module>
+        <module>cmmp-core-mp-admin-common</module>
+        <module>cmmp-core-mp-admin-entity</module>
+        <module>cmmp-core-mp-admin-services</module>
+        <module>cmmp-core-mp-admin-server</module>
+        <module>cmmp-core-mp-admin-client</module>
+    </modules>
+
+    <properties>
+        <java.version>1.8</java.version>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+
+
+        <sdk.4a.version>1.6.5</sdk.4a.version>
+        <mybatis-plus.version>3.0.6</mybatis-plus.version>
+        <weixin-java.version>4.1.0</weixin-java.version>
+        <pagehelper.version>1.2.10</pagehelper.version>
+        <jsoup.version>1.11.3</jsoup.version>
+        <halo.version>3.4.0</halo.version>
+        <pabc.version>3.1.0-SNAPSHOT</pabc.version>
+    </properties>
+
+
+    <dependencyManagement>
+        <dependencies>
+            <dependency>
+                <groupId>${project.groupId}</groupId>
+                <artifactId>cmmp-core-mp-admin-api</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>${project.groupId}</groupId>
+                <artifactId>cmmp-core-mp-admin-common</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>${project.groupId}</groupId>
+                <artifactId>cmmp-core-mp-admin-entity</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>${project.groupId}</groupId>
+                <artifactId>cmmp-core-mp-admin-services</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>${project.groupId}</groupId>
+                <artifactId>cmmp-core-mp-admin-server</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>${project.groupId}</groupId>
+                <artifactId>cmmp-core-mp-admin-client</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+
+
+            <!-- 4A -->
+            <dependency>
+                <groupId>com.pab.framework.brcp</groupId>
+                <artifactId>4a-sdk-spring</artifactId>
+                <version>${sdk.4a.version}</version>
+            </dependency>
+            <!-- Mybatis-Plus -->
+            <dependency>
+                <groupId>com.baomidou</groupId>
+                <artifactId>mybatis-plus-boot-starter</artifactId>
+                <version>${mybatis-plus.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.baomidou</groupId>
+                <artifactId>mybatis-plus-annotation</artifactId>
+                <version>${mybatis-plus.version}</version>
+            </dependency>
+            <!-- Weixin -->
+            <dependency>
+                <groupId>com.github.binarywang</groupId>
+                <artifactId>weixin-java-mp</artifactId>
+                <version>${weixin-java.version}</version>
+            </dependency>
+            <!-- 分页组件 -->
+            <dependency>
+                <groupId>com.github.pagehelper</groupId>
+                <artifactId>pagehelper-spring-boot-starter</artifactId>
+                <version>${pagehelper.version}</version>
+            </dependency>
+            <!-- jsoup -->
+            <dependency>
+                <groupId>com.jsoup</groupId>
+                <artifactId>jsoup</artifactId>
+                <version>${jsoup.version}</version>
+            </dependency>
+            <!-- mysql -->
+            <dependency>
+                <groupId>mysql</groupId>
+                <artifactId>mysql-connector-java</artifactId>
+                <version>8.0.28</version><!-- 开源软件扫描问题临时升级，后期可移除，参见spring-boot-dependencies -->
+            </dependency>
+            <!-- quartz -->
+            <dependency>
+                <groupId>org.quartz-scheduler</groupId>
+                <artifactId>quartz</artifactId>
+                <version>2.3.2</version><!-- 开源软件扫描问题临时升级，待horae升级后可移除 -->
+            </dependency>
+            <dependency>
+                <groupId>com.pab.framework</groupId>
+                <artifactId>redis</artifactId>
+                <!--1.1.0(已下架)升级为1.1.1 -->
+                <version>1.1.1</version>
+            </dependency>
+            <dependency>
+                <groupId>com.pab.halo</groupId>
+                <artifactId>halo-framework-bom</artifactId>
+                <version>${halo.version}</version>
+                <type>pom</type>
+                <scope>import</scope>
+            </dependency>
+            <!--framework-foundation 0.8.2 组件pom配置信息 RASP Agent测试环境接入 -->
+            <dependency>
+                <groupId>com.pab.framework</groupId>
+                <artifactId>framework-foundation</artifactId>
+                <version>1.0.0</version>
+            </dependency>
+
+            <dependency>
+                <groupId>org.springframework.security</groupId>
+                <artifactId>spring-security-crypto</artifactId>
+                <version>5.6.5</version>
+            </dependency>
+            <!--jar包升级-->
+            <dependency>
+                <groupId>org.springframework.security</groupId>
+                <artifactId>spring-security-core</artifactId>
+                <version>5.8.5</version>
+            </dependency>
+            <dependency>
+                <groupId>org.unidal.cat</groupId>
+                <artifactId>cat-pab</artifactId>
+                <version>2.6.2</version>
+            </dependency>
+            <dependency>
+                <groupId>org.apache.commons</groupId>
+                <artifactId>commons-pool2</artifactId>
+                <version>2.11.1</version>
+            </dependency>
+
+            <!-- sirius单测jar依赖 start-->
+            <dependency>
+                <groupId>org.powermock</groupId>
+                <artifactId>powermock-api-mockito2</artifactId>
+                <exclusions>
+                    <exclusion>
+                        <groupId>org.mockito</groupId>
+                        <artifactId>mockito-core</artifactId>
+                    </exclusion>
+                </exclusions>
+                <version>2.0.7</version>
+            </dependency>
+            <dependency>
+                <groupId>org.powermock</groupId>
+                <artifactId>powermock-module-junit4</artifactId>
+                <version>2.0.7</version>
+                <exclusions>
+                    <exclusion>
+                        <artifactId>javassist</artifactId>
+                        <groupId>org.javassist</groupId>
+                    </exclusion>
+                </exclusions>
+            </dependency>
+            <dependency>
+                <groupId>org.javassist</groupId>
+                <artifactId>javassist</artifactId>
+                <version>3.22.0-GA</version>
+            </dependency>
+            <dependency>
+                <groupId>com.pingan.sirius</groupId>
+                <artifactId>sirius-runtime</artifactId>
+                <version>2.1.3</version>
+            </dependency>
+            <dependency>
+                <groupId>org.objenesis</groupId>
+                <artifactId>objenesis</artifactId>
+                <version>3.0.1</version>
+            </dependency>
+            <dependency>
+                <groupId>org.mockito</groupId>
+                <artifactId>mockito-core</artifactId>
+                <version>2.28.2</version>
+            </dependency>
+            <!-- sirius单测jar依赖 end-->
+        </dependencies>
+    </dependencyManagement>
+
+    <dependencies>
+        <dependency>
+            <groupId>com.pab.halo</groupId>
+            <artifactId>framework-dependencies</artifactId>
+            <exclusions>
+                <exclusion>
+                    <groupId>com.pab.framework.bom</groupId>
+                    <artifactId>bom-ver-check</artifactId>
+                </exclusion>
+            </exclusions>
+        </dependency>
+    </dependencies>
+
+    <build>
+        <plugins>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-compiler-plugin</artifactId>
+                <version>3.6.2</version>
+                <configuration>
+                    <compilerArgs>
+                        <arg>-parameters</arg>
+                    </compilerArgs>
+                    <encoding>${project.build.sourceEncoding}</encoding>
+                    <source>${java.version}</source>
+                    <target>${java.version}</target>
+                </configuration>
+            </plugin>
+        </plugins>
+    </build>
+
+    <repositories>
+        <repository>
+            <id>local-halo-release</id>
+            <name>local-halo-release</name>
+            <url>http://repo.pab.com.cn/artifactory/libs-release</url>
+            <releases>
+                <enabled>true</enabled>
+            </releases>
+            <snapshots>
+                <enabled>true</enabled>
+            </snapshots>
+        </repository>
+
+        <repository>
+            <id>local-halo-snapshots</id>
+            <name>local-halo-snapshots</name>
+            <url>http://repo.pab.com.cn/artifactory/libs-snapshot</url>
+            <releases>
+                <enabled>true</enabled>
+            </releases>
+            <snapshots>
+                <enabled>true</enabled>
+            </snapshots>
+        </repository>
+    </repositories>
+</project>
